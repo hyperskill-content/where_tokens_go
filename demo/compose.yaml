@@ -1,0 +1,8 @@
+# Optional: a real Redis for the demo. Without it the app uses an in-process fakeredis.
+#   docker compose -f demo/compose.yaml up -d
+#   REDIS_URL=redis://localhost:6379 uvicorn main:app
+services:
+  redis:
+    image: redis:7.4-alpine
+    ports:
+      - "6379:6379"

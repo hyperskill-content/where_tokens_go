@@ -1,0 +1,437 @@
+{
+  "A1001": {
+    "order_id": "A1001",
+    "customer_id": "u_42",
+    "status": "refund_pending",
+    "channel": "web",
+    "currency": "EUR",
+    "created_at": "2026-12-05T09:51:00Z",
+    "updated_at": "2026-12-07T14:13:00Z",
+    "line_items": [
+      {
+        "line_item_id": "A1001-L1",
+        "sku": "KB-77",
+        "name": "Mechanical keyboard, brown switches",
+        "quantity": 1,
+        "unit_price_eur": 129.0,
+        "tax_rate": 0.19,
+        "tax_eur": 24.51,
+        "discount_eur": 0.0,
+        "weight_g": 1526,
+        "warehouse_id": "WH-BER-2",
+        "hs_code": "8708.60",
+        "gift_wrap": false,
+        "fulfilment_status": "fulfilled"
+      }
+    ],
+    "subtotal_eur": 129.0,
+    "shipping_eur": 4.99,
+    "tax_eur": 24.51,
+    "total_eur": 158.5,
+    "payment": {
+      "method": "card",
+      "brand": "visa",
+      "last4": "4242",
+      "captured": true,
+      "psp": "stripe",
+      "psp_charge_id": "ch_d23f0824128b2f33",
+      "risk_score": 18,
+      "three_ds": "authenticated"
+    },
+    "shipping_address": {
+      "name": "Mara Klein",
+      "line1": "Lindenstrasse 12",
+      "line2": "3. OG",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE",
+      "phone": "+49 30 1234567"
+    },
+    "billing_address": {
+      "name": "Mara Klein",
+      "line1": "Lindenstrasse 12",
+      "line2": "3. OG",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE"
+    },
+    "shipping_method": "standard",
+    "carrier": "DHL",
+    "promised_delivery": null,
+    "coupon_codes": [],
+    "loyalty_points_earned": 129,
+    "notes": null,
+    "fraud_review": {
+      "status": "passed",
+      "rules_triggered": [],
+      "reviewed_by": "auto"
+    },
+    "audit": [
+      {
+        "at": "created",
+        "by": "checkout-service",
+        "event": "order.created"
+      },
+      {
+        "at": "+2m",
+        "by": "payment-service",
+        "event": "payment.captured"
+      },
+      {
+        "at": "+15m",
+        "by": "wms",
+        "event": "order.allocated",
+        "warehouse": "WH-BER-2"
+      },
+      {
+        "at": "+1d",
+        "by": "wms",
+        "event": "order.packed",
+        "packer_id": "P-118"
+      }
+    ],
+    "metadata": {
+      "utm_source": "newsletter",
+      "ab_bucket": "checkout_v3",
+      "app_version": "web-5.14.2",
+      "ip_country": "DE",
+      "device": "desktop",
+      "session_id": "s_5d9d1818e811"
+    },
+    "return": {
+      "rma": "RMA-5521",
+      "received_at": "2026-12-11",
+      "condition": "as_new"
+    }
+  },
+  "A1002": {
+    "order_id": "A1002",
+    "customer_id": "u_42",
+    "status": "shipped",
+    "channel": "web",
+    "currency": "EUR",
+    "created_at": "2026-12-11T09:37:00Z",
+    "updated_at": "2026-12-13T14:36:00Z",
+    "line_items": [
+      {
+        "line_item_id": "A1002-L1",
+        "sku": "HD-12",
+        "name": "Wireless headphones",
+        "quantity": 1,
+        "unit_price_eur": 89.0,
+        "tax_rate": 0.19,
+        "tax_eur": 16.91,
+        "discount_eur": 0.0,
+        "weight_g": 2587,
+        "warehouse_id": "WH-BER-2",
+        "hs_code": "8518.74",
+        "gift_wrap": false,
+        "fulfilment_status": "fulfilled"
+      },
+      {
+        "line_item_id": "A1002-L2",
+        "sku": "CB-03",
+        "name": "USB-C cable 2m",
+        "quantity": 2,
+        "unit_price_eur": 9.5,
+        "tax_rate": 0.19,
+        "tax_eur": 3.61,
+        "discount_eur": 0.0,
+        "weight_g": 1079,
+        "warehouse_id": "WH-BER-2",
+        "hs_code": "8476.21",
+        "gift_wrap": false,
+        "fulfilment_status": "fulfilled"
+      }
+    ],
+    "subtotal_eur": 108.0,
+    "shipping_eur": 4.99,
+    "tax_eur": 20.52,
+    "total_eur": 133.51,
+    "payment": {
+      "method": "card",
+      "brand": "visa",
+      "last4": "4242",
+      "captured": true,
+      "psp": "stripe",
+      "psp_charge_id": "ch_3d9c172411e20b8f",
+      "risk_score": 3,
+      "three_ds": "authenticated"
+    },
+    "shipping_address": {
+      "name": "Mara Klein",
+      "line1": "Lindenstrasse 12",
+      "line2": "3. OG",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE",
+      "phone": "+49 30 1234567"
+    },
+    "billing_address": {
+      "name": "Mara Klein",
+      "line1": "Lindenstrasse 12",
+      "line2": "3. OG",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE"
+    },
+    "shipping_method": "standard",
+    "carrier": "DHL",
+    "promised_delivery": "2026-12-14/2026-12-16",
+    "coupon_codes": [],
+    "loyalty_points_earned": 108,
+    "notes": null,
+    "fraud_review": {
+      "status": "passed",
+      "rules_triggered": [],
+      "reviewed_by": "auto"
+    },
+    "audit": [
+      {
+        "at": "created",
+        "by": "checkout-service",
+        "event": "order.created"
+      },
+      {
+        "at": "+2m",
+        "by": "payment-service",
+        "event": "payment.captured"
+      },
+      {
+        "at": "+15m",
+        "by": "wms",
+        "event": "order.allocated",
+        "warehouse": "WH-BER-2"
+      },
+      {
+        "at": "+1d",
+        "by": "wms",
+        "event": "order.packed",
+        "packer_id": "P-118"
+      }
+    ],
+    "metadata": {
+      "utm_source": "newsletter",
+      "ab_bucket": "checkout_v3",
+      "app_version": "web-5.14.2",
+      "ip_country": "DE",
+      "device": "desktop",
+      "session_id": "s_6cad8d116ece"
+    }
+  },
+  "A1003": {
+    "order_id": "A1003",
+    "customer_id": "u_42",
+    "status": "delivered",
+    "channel": "web",
+    "currency": "EUR",
+    "created_at": "2026-12-13T09:50:00Z",
+    "updated_at": "2026-12-15T14:50:00Z",
+    "line_items": [
+      {
+        "line_item_id": "A1003-L1",
+        "sku": "MN-27",
+        "name": "27-inch monitor",
+        "quantity": 1,
+        "unit_price_eur": 249.0,
+        "tax_rate": 0.19,
+        "tax_eur": 47.31,
+        "discount_eur": 0.0,
+        "weight_g": 442,
+        "warehouse_id": "WH-BER-2",
+        "hs_code": "8653.38",
+        "gift_wrap": false,
+        "fulfilment_status": "fulfilled"
+      }
+    ],
+    "subtotal_eur": 249.0,
+    "shipping_eur": 4.99,
+    "tax_eur": 47.31,
+    "total_eur": 301.3,
+    "payment": {
+      "method": "card",
+      "brand": "visa",
+      "last4": "4242",
+      "captured": true,
+      "psp": "stripe",
+      "psp_charge_id": "ch_f29d0da9953f48f1",
+      "risk_score": 2,
+      "three_ds": "authenticated"
+    },
+    "shipping_address": {
+      "name": "Mara Klein",
+      "line1": "Lindenstrasse 12",
+      "line2": "3. OG",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE",
+      "phone": "+49 30 1234567"
+    },
+    "billing_address": {
+      "name": "Mara Klein",
+      "line1": "Lindenstrasse 12",
+      "line2": "3. OG",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE"
+    },
+    "shipping_method": "standard",
+    "carrier": "DHL",
+    "promised_delivery": null,
+    "coupon_codes": [],
+    "loyalty_points_earned": 249,
+    "notes": null,
+    "fraud_review": {
+      "status": "passed",
+      "rules_triggered": [],
+      "reviewed_by": "auto"
+    },
+    "audit": [
+      {
+        "at": "created",
+        "by": "checkout-service",
+        "event": "order.created"
+      },
+      {
+        "at": "+2m",
+        "by": "payment-service",
+        "event": "payment.captured"
+      },
+      {
+        "at": "+15m",
+        "by": "wms",
+        "event": "order.allocated",
+        "warehouse": "WH-BER-2"
+      },
+      {
+        "at": "+1d",
+        "by": "wms",
+        "event": "order.packed",
+        "packer_id": "P-118"
+      }
+    ],
+    "metadata": {
+      "utm_source": "newsletter",
+      "ab_bucket": "checkout_v3",
+      "app_version": "web-5.14.2",
+      "ip_country": "DE",
+      "device": "desktop",
+      "session_id": "s_95e693bd04cf"
+    }
+  },
+  "A1004": {
+    "order_id": "A1004",
+    "customer_id": "u_42",
+    "status": "processing",
+    "channel": "web",
+    "currency": "EUR",
+    "created_at": "2026-12-16T09:36:00Z",
+    "updated_at": "2026-12-17T14:19:00Z",
+    "line_items": [
+      {
+        "line_item_id": "A1004-L1",
+        "sku": "DL-01",
+        "name": "Desk lamp",
+        "quantity": 1,
+        "unit_price_eur": 39.0,
+        "tax_rate": 0.19,
+        "tax_eur": 7.41,
+        "discount_eur": 0.0,
+        "weight_g": 1824,
+        "warehouse_id": "WH-BER-2",
+        "hs_code": "8501.38",
+        "gift_wrap": false,
+        "fulfilment_status": "unfulfilled"
+      },
+      {
+        "line_item_id": "A1004-L2",
+        "sku": "MP-02",
+        "name": "Mouse pad XL",
+        "quantity": 1,
+        "unit_price_eur": 19.0,
+        "tax_rate": 0.19,
+        "tax_eur": 3.61,
+        "discount_eur": 0.0,
+        "weight_g": 390,
+        "warehouse_id": "WH-BER-2",
+        "hs_code": "8672.47",
+        "gift_wrap": false,
+        "fulfilment_status": "unfulfilled"
+      }
+    ],
+    "subtotal_eur": 58.0,
+    "shipping_eur": 4.99,
+    "tax_eur": 11.02,
+    "total_eur": 74.01,
+    "payment": {
+      "method": "card",
+      "brand": "visa",
+      "last4": "4242",
+      "captured": true,
+      "psp": "stripe",
+      "psp_charge_id": "ch_1e27a1c08a6a63ec",
+      "risk_score": 19,
+      "three_ds": "authenticated"
+    },
+    "shipping_address": {
+      "name": "Mara Klein",
+      "line1": "Lindenstrasse 12",
+      "line2": "3. OG",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE",
+      "phone": "+49 30 1234567"
+    },
+    "billing_address": {
+      "name": "Mara Klein",
+      "line1": "Lindenstrasse 12",
+      "line2": "3. OG",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE"
+    },
+    "shipping_method": "standard",
+    "carrier": "DHL",
+    "promised_delivery": null,
+    "coupon_codes": [],
+    "loyalty_points_earned": 58,
+    "notes": null,
+    "fraud_review": {
+      "status": "passed",
+      "rules_triggered": [],
+      "reviewed_by": "auto"
+    },
+    "audit": [
+      {
+        "at": "created",
+        "by": "checkout-service",
+        "event": "order.created"
+      },
+      {
+        "at": "+2m",
+        "by": "payment-service",
+        "event": "payment.captured"
+      },
+      {
+        "at": "+15m",
+        "by": "wms",
+        "event": "order.allocated",
+        "warehouse": "WH-BER-2"
+      },
+      {
+        "at": "+1d",
+        "by": "wms",
+        "event": "order.packed",
+        "packer_id": "P-118"
+      }
+    ],
+    "metadata": {
+      "utm_source": "newsletter",
+      "ab_bucket": "checkout_v3",
+      "app_version": "web-5.14.2",
+      "ip_country": "DE",
+      "device": "desktop",
+      "session_id": "s_8f6d4ef8aa38"
+    }
+  }
+}

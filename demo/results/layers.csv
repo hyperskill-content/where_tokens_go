@@ -1,0 +1,11 @@
+layer,bucket,tokens,cumulative
+Chat template and framing,text you never wrote,85,85
+User message,what the user typed,5,90
+Tool-use preamble (provider),text you never wrote,58,148
+Support tool schemas (6),text you wrote once,823,971
+Rest of MCP catalog (26),text you wrote once,4118,5089
+System prompt,text you wrote once,1354,6443
+Customer profile (CRM JSON),text that grows,513,6956
+Retrieved articles (8),text that grows,1448,8404
+Conversation history,text that grows,185,8589
+Earlier tool calls and results,text that grows,4490,13079

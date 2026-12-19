@@ -1,0 +1,18 @@
+# Public repo: README, the exported PDF and the demo code.
+# Everything else in this folder (deck sources, Slidev setup, prep notes,
+# plans, skills, archive) stays local. Allow-list: ignore all, then re-include.
+/*
+!/.gitignore
+!/README.md
+!/where_tokens_go.pdf
+!/demo/
+
+# Inside demo/
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Smoke test; the slides use the full run (replay_20261218-192358_*)
+/demo/results/replay_20261218-191710_*

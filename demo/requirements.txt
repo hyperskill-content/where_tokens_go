@@ -1,0 +1,8 @@
+openai==3.72.0
+fastapi==0.168.2
+uvicorn==0.58.0
+redis==8.2.1
+fakeredis==2.41.0
+langfuse==5.3.0
+httpx==0.29.0
+pydantic==2.14.4

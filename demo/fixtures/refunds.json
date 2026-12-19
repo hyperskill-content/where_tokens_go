@@ -1,0 +1,29 @@
+{
+  "A1001": {
+    "refund_id": "R-88213",
+    "order_id": "A1001",
+    "amount_eur": 158.5,
+    "method": "original_card",
+    "state": "processing",
+    "initiated_at": "2026-12-11T16:02:00Z",
+    "expected_settlement": "2026-12-18",
+    "psp": "stripe",
+    "psp_refund_id": "re_3Pq9xL2",
+    "approver": "auto",
+    "history": [
+      {
+        "at": "2026-12-11T16:02:00Z",
+        "state": "created"
+      },
+      {
+        "at": "2026-12-11T16:05:00Z",
+        "state": "submitted_to_psp"
+      },
+      {
+        "at": "2026-12-12T08:00:00Z",
+        "state": "processing",
+        "note": "bank batch"
+      }
+    ]
+  }
+}

@@ -1,0 +1,916 @@
+[
+  {
+    "name": "get_order",
+    "description": "Fetch the complete order record for a single order, including line items, prices, taxes, discounts, payment details, shipping and billing addresses, fulfilment status, warehouse assignment and audit metadata. Use this whenever the customer refers to a specific order.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order identifier, e.g. 'A1001'. Always starts with a letter followed by digits."
+        },
+        "include_audit": {
+          "type": "boolean",
+          "description": "Include the audit log. Defaults to true."
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "search_orders",
+    "description": "Search a customer's orders. Returns full order records matching the filters, newest first. Use when the customer does not give an order number or refers to 'my last order'.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "Internal customer identifier from the CRM, e.g. 'u_42'."
+        },
+        "status": {
+          "type": "string",
+          "description": "Filter by status.",
+          "enum": [
+            "processing",
+            "shipped",
+            "delivered",
+            "cancelled",
+            "refunded",
+            "refund_pending"
+          ]
+        },
+        "since": {
+          "type": "string",
+          "description": "ISO 8601 timestamp. Only return records created at or after this time."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of records to return. Defaults to 20, maximum 200."
+        }
+      },
+      "required": [
+        "customer_id"
+      ]
+    }
+  },
+  {
+    "name": "get_refund_status",
+    "description": "Look up the refund associated with an order: amount, method, current state, expected settlement date and the processing history from the payment provider.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order identifier, e.g. 'A1001'. Always starts with a letter followed by digits."
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "get_shipment_tracking",
+    "description": "Get carrier tracking for an order: carrier, tracking number, promised delivery window and the full list of scan events reported by the carrier.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order identifier, e.g. 'A1001'. Always starts with a letter followed by digits."
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "issue_refund",
+    "description": "Start a refund for an order or for specific line items. Refunds above 200 EUR or outside the 30-day window are queued for human approval instead of being executed immediately.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order identifier, e.g. 'A1001'. Always starts with a letter followed by digits."
+        },
+        "line_item_ids": {
+          "type": "array",
+          "description": "Line items to refund. Omit to refund the whole order.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason code.",
+          "enum": [
+            "damaged",
+            "not_received",
+            "wrong_item",
+            "changed_mind",
+            "other"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "description": "Free-text note shown to the approver."
+        }
+      },
+      "required": [
+        "order_id",
+        "reason"
+      ]
+    }
+  },
+  {
+    "name": "create_ticket",
+    "description": "Create a ticket in the support queue for a human agent to follow up. Use whenever the issue needs an action you cannot take yourself.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "Internal customer identifier from the CRM, e.g. 'u_42'."
+        },
+        "order_id": {
+          "type": "string",
+          "description": "The order identifier, e.g. 'A1001'. Always starts with a letter followed by digits."
+        },
+        "category": {
+          "type": "string",
+          "description": "Ticket category.",
+          "enum": [
+            "refund_status",
+            "shipping_delay",
+            "damaged_item",
+            "cancellation",
+            "billing",
+            "account",
+            "product_question",
+            "other"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "description": "Ticket priority.",
+          "enum": [
+            "low",
+            "normal",
+            "high"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "One or two sentences describing what the customer needs."
+        }
+      },
+      "required": [
+        "customer_id",
+        "category",
+        "summary"
+      ]
+    }
+  },
+  {
+    "name": "crm_get_contact",
+    "description": "Fetch a CRM contact with all custom fields, consent flags, segments and activity history. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "contact_id": {
+          "type": "string",
+          "description": "The contact id. See the CRM API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "contact_id"
+      ]
+    }
+  },
+  {
+    "name": "crm_update_contact",
+    "description": "Update one or more fields on a CRM contact. Changes are written to the audit log. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "contact_id": {
+          "type": "string",
+          "description": "The contact id. See the CRM API reference for accepted formats."
+        },
+        "fields": {
+          "type": "string",
+          "description": "The fields. See the CRM API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "contact_id",
+        "fields"
+      ]
+    }
+  },
+  {
+    "name": "crm_list_segments",
+    "description": "List marketing and lifecycle segments a contact belongs to, with entry dates and rules. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "contact_id": {
+          "type": "string",
+          "description": "The contact id. See the CRM API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "contact_id"
+      ]
+    }
+  },
+  {
+    "name": "crm_merge_contacts",
+    "description": "Merge two duplicate CRM contacts. The secondary contact is archived after the merge. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "primary_id": {
+          "type": "string",
+          "description": "The primary id. See the CRM API reference for accepted formats."
+        },
+        "secondary_id": {
+          "type": "string",
+          "description": "The secondary id. See the CRM API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "primary_id",
+        "secondary_id"
+      ]
+    }
+  },
+  {
+    "name": "crm_add_note",
+    "description": "Attach a timestamped note to a CRM contact, visible to sales and support. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "contact_id": {
+          "type": "string",
+          "description": "The contact id. See the CRM API reference for accepted formats."
+        },
+        "text": {
+          "type": "string",
+          "description": "The text. See the CRM API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "contact_id",
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "inventory_get_sku",
+    "description": "Get stock levels for a SKU across all warehouses, including reserved and in-transit units. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "The sku. See the INVENTORY API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "sku"
+      ]
+    }
+  },
+  {
+    "name": "inventory_reserve",
+    "description": "Reserve units of a SKU in a given warehouse for an order. Fails if stock is insufficient. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "The sku. See the INVENTORY API reference for accepted formats."
+        },
+        "warehouse_id": {
+          "type": "string",
+          "description": "The warehouse id. See the INVENTORY API reference for accepted formats."
+        },
+        "quantity": {
+          "type": "string",
+          "description": "The quantity. See the INVENTORY API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "sku",
+        "warehouse_id",
+        "quantity"
+      ]
+    }
+  },
+  {
+    "name": "inventory_transfer",
+    "description": "Create a stock transfer between two warehouses. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "The sku. See the INVENTORY API reference for accepted formats."
+        },
+        "from_warehouse": {
+          "type": "string",
+          "description": "The from warehouse. See the INVENTORY API reference for accepted formats."
+        },
+        "to_warehouse": {
+          "type": "string",
+          "description": "The to warehouse. See the INVENTORY API reference for accepted formats."
+        },
+        "quantity": {
+          "type": "string",
+          "description": "The quantity. See the INVENTORY API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "sku",
+        "from_warehouse",
+        "to_warehouse",
+        "quantity"
+      ]
+    }
+  },
+  {
+    "name": "inventory_forecast",
+    "description": "Return a 12-week demand forecast for a SKU with confidence intervals. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "description": "The sku. See the INVENTORY API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "sku"
+      ]
+    }
+  },
+  {
+    "name": "shipping_create_label",
+    "description": "Buy and generate a shipping label with the cheapest eligible carrier. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "The order id. See the SHIPPING API reference for accepted formats."
+        },
+        "parcel": {
+          "type": "string",
+          "description": "The parcel. See the SHIPPING API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "order_id",
+        "parcel"
+      ]
+    }
+  },
+  {
+    "name": "shipping_void_label",
+    "description": "Void an unused shipping label and request a carrier refund. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "label_id": {
+          "type": "string",
+          "description": "The label id. See the SHIPPING API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "label_id"
+      ]
+    }
+  },
+  {
+    "name": "shipping_rate_quote",
+    "description": "Get rate quotes from all configured carriers for a parcel and destination. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "parcel": {
+          "type": "string",
+          "description": "The parcel. See the SHIPPING API reference for accepted formats."
+        },
+        "destination": {
+          "type": "string",
+          "description": "The destination. See the SHIPPING API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "parcel",
+        "destination"
+      ]
+    }
+  },
+  {
+    "name": "marketing_send_campaign",
+    "description": "Schedule an email campaign to a segment. Requires an approved template. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "campaign_id": {
+          "type": "string",
+          "description": "The campaign id. See the MARKETING API reference for accepted formats."
+        },
+        "segment_id": {
+          "type": "string",
+          "description": "The segment id. See the MARKETING API reference for accepted formats."
+        },
+        "send_at": {
+          "type": "string",
+          "description": "The send at. See the MARKETING API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "campaign_id",
+        "segment_id",
+        "send_at"
+      ]
+    }
+  },
+  {
+    "name": "marketing_create_coupon",
+    "description": "Create a coupon code with usage limits, expiry and eligible products. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "The code. See the MARKETING API reference for accepted formats."
+        },
+        "discount": {
+          "type": "string",
+          "description": "The discount. See the MARKETING API reference for accepted formats."
+        },
+        "expires_at": {
+          "type": "string",
+          "description": "The expires at. See the MARKETING API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "code",
+        "discount",
+        "expires_at"
+      ]
+    }
+  },
+  {
+    "name": "marketing_get_campaign_stats",
+    "description": "Opens, clicks, conversions and revenue attributed to a campaign. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "campaign_id": {
+          "type": "string",
+          "description": "The campaign id. See the MARKETING API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "campaign_id"
+      ]
+    }
+  },
+  {
+    "name": "analytics_run_query",
+    "description": "Run a read-only SQL query against the analytics warehouse. Results are capped at 10,000 rows. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string",
+          "description": "The sql. See the ANALYTICS API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "sql"
+      ]
+    }
+  },
+  {
+    "name": "analytics_get_dashboard",
+    "description": "Fetch the tiles and current values of a saved BI dashboard. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "dashboard_id": {
+          "type": "string",
+          "description": "The dashboard id. See the ANALYTICS API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "dashboard_id"
+      ]
+    }
+  },
+  {
+    "name": "analytics_export_csv",
+    "description": "Export a saved report as CSV to cloud storage and return a signed URL. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "description": "The report id. See the ANALYTICS API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "report_id"
+      ]
+    }
+  },
+  {
+    "name": "hr_get_employee",
+    "description": "Fetch an employee record: role, manager, location, start date and leave balance. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "employee_id": {
+          "type": "string",
+          "description": "The employee id. See the HR API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "employee_id"
+      ]
+    }
+  },
+  {
+    "name": "hr_request_leave",
+    "description": "Submit a leave request on behalf of an employee for manager approval. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "employee_id": {
+          "type": "string",
+          "description": "The employee id. See the HR API reference for accepted formats."
+        },
+        "start": {
+          "type": "string",
+          "description": "The start. See the HR API reference for accepted formats."
+        },
+        "end": {
+          "type": "string",
+          "description": "The end. See the HR API reference for accepted formats."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type. See the HR API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "employee_id",
+        "start",
+        "end",
+        "type"
+      ]
+    }
+  },
+  {
+    "name": "hr_list_open_roles",
+    "description": "List open job requisitions with hiring manager and stage counts. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "devops_get_incident",
+    "description": "Get an incident from the on-call system with timeline and responders. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "incident_id": {
+          "type": "string",
+          "description": "The incident id. See the DEVOPS API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "incident_id"
+      ]
+    }
+  },
+  {
+    "name": "devops_restart_service",
+    "description": "Restart a service deployment in a given environment. Requires on-call role. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "The service. See the DEVOPS API reference for accepted formats."
+        },
+        "environment": {
+          "type": "string",
+          "description": "The environment. See the DEVOPS API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "service",
+        "environment"
+      ]
+    }
+  },
+  {
+    "name": "devops_get_logs",
+    "description": "Fetch recent log lines for a service, filtered by level and time range. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "The service. See the DEVOPS API reference for accepted formats."
+        },
+        "since": {
+          "type": "string",
+          "description": "The since. See the DEVOPS API reference for accepted formats."
+        },
+        "level": {
+          "type": "string",
+          "description": "The level. See the DEVOPS API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "service",
+        "since",
+        "level"
+      ]
+    }
+  },
+  {
+    "name": "calendar_create_event",
+    "description": "Create a calendar event and send invitations to attendees. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title. See the CALENDAR API reference for accepted formats."
+        },
+        "start": {
+          "type": "string",
+          "description": "The start. See the CALENDAR API reference for accepted formats."
+        },
+        "end": {
+          "type": "string",
+          "description": "The end. See the CALENDAR API reference for accepted formats."
+        },
+        "attendees": {
+          "type": "string",
+          "description": "The attendees. See the CALENDAR API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "title",
+        "start",
+        "end",
+        "attendees"
+      ]
+    }
+  },
+  {
+    "name": "slack_post_message",
+    "description": "Post a message to a Slack channel as the support bot. Part of the internal MCP gateway; calls are logged and rate-limited per team.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "channel": {
+          "type": "string",
+          "description": "The channel. See the SLACK API reference for accepted formats."
+        },
+        "text": {
+          "type": "string",
+          "description": "The text. See the SLACK API reference for accepted formats."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Validate the request without applying any change. Defaults to false."
+        },
+        "request_id": {
+          "type": "string",
+          "description": "Optional idempotency key. Requests with the same key within 24 hours are deduplicated."
+        }
+      },
+      "required": [
+        "channel",
+        "text"
+      ]
+    }
+  }
+]

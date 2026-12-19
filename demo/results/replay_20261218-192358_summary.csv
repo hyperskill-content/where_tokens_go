@@ -1,0 +1,7 @@
+stage,stage_name,turns,calls_per_turn,retries,prompt_per_turn,input_per_turn,cache_read_per_turn,cache_write_per_turn,output_per_turn,reasoning_per_turn,cost_per_turn_usd,cost_total_usd,litellm_cost_per_turn_usd,latency_p50_s,latency_p90_s,quality_pass_rate
+0,baseline,31,2.03,0,21490,333,15831,5326,491,266,0.0291,0.902,,14.75,63.1,0.95
+1,history,31,2.16,2,20789,318,18647,1825,518,285,0.01979,0.6136,,19.69,111.25,1.0
+2,tools,31,2.42,7,13582,361,9233,3989,522,264,0.02365,0.733,,15.67,30.48,0.95
+3,trim,31,2.77,6,8382,356,6161,1866,641,357,0.01813,0.562,,18.4,31.89,0.95
+4,cache,31,2.26,1,6743,244,5682,817,450,218,0.01165,0.361,,12.29,26.54,0.95
+5,effort,31,2.45,3,7187,299,6136,751,304,63,0.00955,0.2962,,7.98,18.42,0.9

@@ -1,0 +1,74 @@
+{
+  "customer_id": "u_42",
+  "name": "Mara Klein",
+  "email": "mara.klein@example.com",
+  "phone": "+49 30 1234567",
+  "preferred_language": "en",
+  "tier": "gold",
+  "member_since": "2021-03-14",
+  "lifetime_value_eur": 2841.7,
+  "orders_count": 37,
+  "returns_count": 3,
+  "open_tickets": 1,
+  "nps_last": 8,
+  "churn_risk": 0.12,
+  "marketing_consent": {
+    "email": true,
+    "sms": false,
+    "push": true,
+    "updated_at": "2025-06-02"
+  },
+  "segments": [
+    "gold_members",
+    "electronics_buyers",
+    "newsletter_engaged",
+    "berlin_metro",
+    "q4_gift_shoppers"
+  ],
+  "addresses": [
+    {
+      "type": "home",
+      "city": "Berlin",
+      "postcode": "10969",
+      "country": "DE"
+    }
+  ],
+  "payment_methods": [
+    {
+      "brand": "visa",
+      "last4": "4242",
+      "default": true
+    },
+    {
+      "brand": "paypal",
+      "default": false
+    }
+  ],
+  "recent_tickets": [
+    {
+      "id": "T-7710",
+      "category": "shipping_delay",
+      "status": "closed",
+      "opened": "2026-09-02",
+      "summary": "Parcel stuck in Leipzig for 4 days; resolved after carrier claim."
+    },
+    {
+      "id": "T-8102",
+      "category": "refund_status",
+      "status": "open",
+      "opened": "2026-12-12",
+      "summary": "Customer asked when the refund for the returned keyboard (A1001) arrives."
+    }
+  ],
+  "recent_views": [
+    "MN-32 32-inch monitor",
+    "KB-80 low-profile keyboard",
+    "HD-15 noise cancelling headphones"
+  ],
+  "flags": {
+    "vip": false,
+    "chargeback_history": false,
+    "fraud_watch": false,
+    "do_not_contact": false
+  }
+}
